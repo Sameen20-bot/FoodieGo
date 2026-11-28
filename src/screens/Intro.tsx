@@ -1,10 +1,61 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import {
+  FlatList,
+  Pressable,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View,
+} from "react-native";
 import { COLORS } from "../constants/colors";
 import Logo from "../assets/Logo";
 import { s } from "react-native-size-matters";
-import { BurgerIcon } from "../assets/Icons";
+import { BurgerIcon, DrinkIcon, PizzaIcon } from "../assets/Icons";
+import { useState } from "react";
+
+const slides = [
+  {
+    id: 1,
+    image: <BurgerIcon width={s(180)} height={s(180)} />,
+    title: "Cravings, delivered ",
+    innerTitle: "hot.",
+    subTitle:
+      "Burgers, pizza, drinks and desserts from your favourite kitchen — ordered in a few taps.",
+    higlight: "green",
+    pillText: "Hot & Fresh",
+    cardLabel: "Smash Double",
+    cardValue: "Rs 850",
+  },
+  {
+    id: 2,
+    image: <PizzaIcon width={s(180)} height={s(180)} />,
+    title: "Every craving, one ",
+    innerTitle: "menu.",
+    subTitle:
+      "Burgers, pizza, drinks and desserts — filter by category and find your favourite fast.",
+    higlight: "orange",
+    pillText: "4 categories",
+    cardLabel: "Pepperoni Slice",
+    cardValue: "Rs 1200",
+  },
+  {
+    id: 3,
+    image: <DrinkIcon width={s(180)} height={s(180)} />,
+    title: "Track every ",
+    innerTitle: "order.",
+    subTitle:
+      "See your order status, change the quantity or cancel — all from My Orders.",
+    higlight: "green",
+    pillText: "Order placed",
+    cardLabel: "Order status",
+    cardValue: "Preparing",
+  },
+];
 
 const Intro = () => {
+  const { width } = useWindowDimensions();
+
+  const { index, setIndex } = useState(0);
+
   return (
     <View style={styles.container}>
       {/* Header */}
@@ -17,32 +68,43 @@ const Intro = () => {
           <Text style={styles.skipBtn}>Skip</Text>
         </Pressable>
       </View>
-      {/* Hot and Fresh Tag */}
-      <View style={styles.tagOne}>
-        <View style={styles.greenDot} />
-        <Text style={styles.tagText}>Hot & Fresh</Text>
-      </View>
-      {/* Circles */}
-      <View style={styles.bigCircle}>
-        <View style={styles.smallCircle}>
-          <BurgerIcon width={s(180)} height={s(180)} />
-        </View>
-      </View>
-      {/* Smash Double Tag */}
-      <View style={styles.tagTwo}>
-        <Text style={styles.tagTextSmash}>Smash Double</Text>
-        <Text style={styles.tagPrice}>Rs 850</Text>
-      </View>
-      {/* Content */}
-      <View>
-        <Text>
-          Cravings, delivered <Text>hot.</Text>
-        </Text>
-        <Text>
-          Burgers, pizza, drinks and desserts from your favourite kitchen —
-          ordered in a few taps.
-        </Text>
-      </View>
+      <FlatList
+        data={slides}
+        horizontal
+        pagingEnabled
+        showsVerticalScrollIndicator={false}
+        bounces={false}
+        onMomentumScrollEnd={(e) => {
+          setIndex(Math.round(e.nativeEvent.contentOffset.x) / width);
+        }}
+        keyExtractor={(item) => item.id.toString()}
+        renderItem={({ item }) => (
+          <View style={{ width }}>
+            {/* Hot and Fresh Tag */}
+            <View style={styles.tagOne}>
+              <View style={item.id == 2 ? styles.orangeDot : styles.greenDot} />
+              <Text style={styles.tagText}>{item.pillText}</Text>
+            </View>
+            {/* Circles */}
+            <View style={styles.bigCircle}>
+              <View style={styles.smallCircle}>{item.image}</View>
+            </View>
+            {/* Smash Double Tag */}
+            <View style={styles.tagTwo}>
+              <Text style={styles.tagTextSmash}>{item.cardLabel}</Text>
+              <Text style={styles.tagPrice}>{item.cardValue}</Text>
+            </View>
+            {/* Content */}
+            <View style={styles.content}>
+              <Text style={styles.contentText}>
+                {item.title}
+                <Text style={styles.innerContentText}>{item.innerTitle}</Text>
+              </Text>
+              <Text style={styles.paraText}>{item.subTitle}</Text>
+            </View>
+          </View>
+        )}
+      />
     </View>
   );
 };
@@ -57,10 +119,10 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: "row",
     justifyContent: "space-between",
-    paddingHorizontal: s(15),
     paddingVertical: s(20),
     alignItems: "center",
     marginBottom: s(40),
+    paddingHorizontal: s(15),
   },
   heading: {
     fontSize: s(24),
@@ -100,14 +162,19 @@ const styles = StyleSheet.create({
     height: s(40),
     borderRadius: s(25),
     flexDirection: "row",
-    left: s(20),
-    top: s(90),
+    left: s(15),
     alignItems: "center",
     justifyContent: "center",
     padding: s(5),
   },
   greenDot: {
     backgroundColor: COLORS.success,
+    height: s(10),
+    width: s(10),
+    borderRadius: s(5),
+  },
+  orangeDot: {
+    backgroundColor: COLORS.primary,
     height: s(10),
     width: s(10),
     borderRadius: s(5),
@@ -123,7 +190,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.card,
     borderColor: COLORS.border,
     borderWidth: s(2),
-    width: s(140),
+    // width: s(140),
     height: s(70),
     borderRadius: s(25),
     right: s(20),
@@ -141,5 +208,24 @@ const styles = StyleSheet.create({
     color: COLORS.primary,
     fontSize: s(16),
     marginStart: s(9),
+  },
+  content: {
+    width: s(320),
+    marginTop: s(60),
+    paddingHorizontal: s(15),
+  },
+  contentText: {
+    fontWeight: "bold",
+    color: COLORS.text,
+    fontSize: s(34),
+  },
+  innerContentText: {
+    fontWeight: "bold",
+    color: COLORS.primary,
+    fontSize: s(34),
+  },
+  paraText: {
+    color: COLORS.textMuted,
+    fontSize: s(14),
   },
 });

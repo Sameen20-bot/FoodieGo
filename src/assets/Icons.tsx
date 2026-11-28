@@ -1,4 +1,4 @@
-import Svg, { Path, Ellipse, Rect, SvgProps } from "react-native-svg";
+import Svg, { Path, Ellipse, Rect, SvgProps, Circle } from "react-native-svg";
 
 export const BurgerIcon = (props: SvgProps) => (
   <Svg
@@ -23,3 +23,40 @@ export const BurgerIcon = (props: SvgProps) => (
   </Svg>
 );
 
+
+export const PizzaIcon = (props: SvgProps) => (
+  <Svg
+    width={512}
+    height={512}
+    viewBox="0 0 120 120"
+    {...props}
+  >
+    <Path d="M60 16L102 96Q60 110 18 96Z" fill="#F7C35F" />
+    <Path d="M18 96Q60 110 102 96L97 86Q60 99 23 86Z" fill="#D98A3A" />
+    <Circle cx={58} cy={50} r={7} fill="#E2483D" />
+    <Circle cx={46} cy={74} r={7} fill="#E2483D" />
+    <Circle cx={74} cy={76} r={7} fill="#E2483D" />
+    <Circle cx={64} cy={64} r={2.6} fill="#3B7A3A" />
+    <Circle cx={52} cy={60} r={2.6} fill="#3B7A3A" />
+  </Svg>
+);
+
+
+export const DrinkIcon = (props: SvgProps) => (
+  <Svg
+    width={512}
+    height={512}
+    viewBox="0 0 120 120"
+    {...props}
+  >
+    <Path
+      d="M66 30L76 8"
+      stroke="#F6EFE7"
+      strokeWidth={4}
+      strokeLinecap="round"
+    />
+    <Path d="M34 38h52l-7 64a6 6 0 0 1-6 5H47a6 6 0 0 1-6-5z" fill="#FF7A1A" />
+    <Rect x={30} y={30} width={60} height={10} rx={5} fill="#F6EFE7" />
+    <Path d="M39 62h42" stroke="#FFB57A" strokeWidth={4} />
+  </Svg>
+);
