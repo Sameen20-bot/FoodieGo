@@ -3,6 +3,7 @@ import {
   Pressable,
   StyleSheet,
   Text,
+  TouchableOpacity,
   useWindowDimensions,
   View,
 } from "react-native";
@@ -11,6 +12,8 @@ import Logo from "../assets/Logo";
 import { s } from "react-native-size-matters";
 import { BurgerIcon, DrinkIcon, PizzaIcon } from "../assets/Icons";
 import { useState } from "react";
+import { Ionicons } from "@expo/vector-icons";
+import { useNavigation } from "@react-navigation/native";
 
 const slides = [
   {
@@ -54,7 +57,9 @@ const slides = [
 const Intro = () => {
   const { width } = useWindowDimensions();
 
-  const { index, setIndex } = useState(0);
+  const [index, setIndex] = useState(0);
+
+  const navigation = useNavigation<any>();
 
   return (
     <View style={styles.container}>
@@ -64,7 +69,7 @@ const Intro = () => {
           <Logo width={s(40)} height={s(40)} />
           <Text style={styles.heading}>FoodieGo</Text>
         </View>
-        <Pressable>
+        <Pressable onPress={() => navigation.replace("MainTabs")}>
           <Text style={styles.skipBtn}>Skip</Text>
         </Pressable>
       </View>
@@ -75,7 +80,7 @@ const Intro = () => {
         showsVerticalScrollIndicator={false}
         bounces={false}
         onMomentumScrollEnd={(e) => {
-          setIndex(Math.round(e.nativeEvent.contentOffset.x) / width);
+          setIndex(Math.round(e.nativeEvent.contentOffset.x / width));
         }}
         keyExtractor={(item) => item.id.toString()}
         renderItem={({ item }) => (
@@ -105,6 +110,25 @@ const Intro = () => {
           </View>
         )}
       />
+      {/* Progress Dots */}
+      <View style={styles.dotRows}>
+        <View style={[styles.dot, index == 0 && styles.activeDot]} />
+        <View style={[styles.dot, index == 1 && styles.activeDot]} />
+        <View style={[styles.dot, index == 2 && styles.activeDot]} />
+      </View>
+      {/* Next Button */}
+      <TouchableOpacity style={styles.button}>
+        <Text style={styles.textBtn}>
+          {index == 2 ? "Get Started" : "Next"}
+        </Text>
+        <View>
+          <Ionicons
+            name="arrow-forward"
+            size={s(20)}
+            color={COLORS.onPrimary}
+          />
+        </View>
+      </TouchableOpacity>
     </View>
   );
 };
@@ -227,5 +251,42 @@ const styles = StyleSheet.create({
   paraText: {
     color: COLORS.textMuted,
     fontSize: s(14),
+  },
+  dotRows: {
+    position: "absolute",
+    bottom: s(70),
+    flexDirection: "row",
+    paddingHorizontal: s(15),
+  },
+  dot: {
+    backgroundColor: COLORS.textMuted,
+    height: s(5),
+    width: s(5),
+    borderRadius: s(5),
+    marginEnd: s(5),
+  },
+  activeDot: {
+    backgroundColor: COLORS.primary,
+    height: s(5),
+    width: s(22),
+    borderRadius: s(5),
+    marginEnd: s(5),
+  },
+  button: {
+    flexDirection: "row",
+    marginVertical: s(15),
+    backgroundColor: COLORS.primary,
+    alignItems: "center",
+    justifyContent: "center",
+    alignSelf: "center",
+    width: "90%",
+    height: s(40),
+    borderRadius: s(15),
+  },
+  textBtn: {
+    color: COLORS.onPrimary,
+    fontSize: s(18),
+    fontWeight: "bold",
+    marginEnd: s(5),
   },
 });
