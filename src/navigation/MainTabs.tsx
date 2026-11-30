@@ -26,7 +26,7 @@ export default function MyTabs() {
         options={{
           title: "Menu",
           tabBarIcon: ({ color, size }) => {
-            return <Ionicons name="home" size={size} color={color} />;
+            return <Ionicons name="home-outline" size={size} color={color} />;
           },
         }}
       />
@@ -34,9 +34,11 @@ export default function MyTabs() {
         name="MyOrders"
         component={MyOrders}
         options={{
-          title: "Menu",
+          title: "Orders",
           tabBarIcon: ({ color, size }) => {
-            return <Ionicons name="home" size={size} color={color} />;
+            return (
+              <Ionicons name="receipt-outline" size={size} color={color} />
+            );
           },
         }}
       />
@@ -44,9 +46,9 @@ export default function MyTabs() {
         name="Admin"
         component={Admin}
         options={{
-          title: "Menu",
+          title: "Admin",
           tabBarIcon: ({ color, size }) => {
-            return <Ionicons name="home" size={size} color={color} />;
+            return <Ionicons name="grid-outline" size={size} color={color} />;
           },
         }}
       />
@@ -54,9 +56,11 @@ export default function MyTabs() {
         name="ContactUs"
         component={ContactUs}
         options={{
-          title: "Menu",
+          title: "Contact",
           tabBarIcon: ({ color, size }) => {
-            return <Ionicons name="home" size={size} color={color} />;
+            return (
+              <Ionicons name="chatbubble-outline" size={size} color={color} />
+            );
           },
         }}
       />

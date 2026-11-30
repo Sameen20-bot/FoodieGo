@@ -11,7 +11,7 @@ import { COLORS } from "../constants/colors";
 import Logo from "../assets/Logo";
 import { s } from "react-native-size-matters";
 import { BurgerIcon, DrinkIcon, PizzaIcon } from "../assets/Icons";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 
@@ -61,6 +61,19 @@ const Intro = () => {
 
   const navigation = useNavigation<any>();
 
+  const listRef = useRef<FlatList>(null);
+
+  // Next Button Functionality
+
+  const onNext = () => {
+    if (index < 2) {
+      listRef.current?.scrollToIndex({ index: index + 1 });
+      setIndex(index + 1);
+    } else {
+      navigation.replace("MainTabs");
+    }
+  };
+
   return (
     <View style={styles.container}>
       {/* Header */}
@@ -74,6 +87,7 @@ const Intro = () => {
         </Pressable>
       </View>
       <FlatList
+        ref={listRef}
         data={slides}
         horizontal
         pagingEnabled
@@ -117,7 +131,7 @@ const Intro = () => {
         <View style={[styles.dot, index == 2 && styles.activeDot]} />
       </View>
       {/* Next Button */}
-      <TouchableOpacity style={styles.button}>
+      <TouchableOpacity style={styles.button} onPress={onNext}>
         <Text style={styles.textBtn}>
           {index == 2 ? "Get Started" : "Next"}
         </Text>
@@ -235,7 +249,7 @@ const styles = StyleSheet.create({
   },
   content: {
     width: s(320),
-    marginTop: s(60),
+    marginTop: s(40),
     paddingHorizontal: s(15),
   },
   contentText: {
@@ -254,7 +268,7 @@ const styles = StyleSheet.create({
   },
   dotRows: {
     position: "absolute",
-    bottom: s(70),
+    bottom: s(90),
     flexDirection: "row",
     paddingHorizontal: s(15),
   },
@@ -274,7 +288,7 @@ const styles = StyleSheet.create({
   },
   button: {
     flexDirection: "row",
-    marginVertical: s(15),
+    marginVertical: s(20),
     backgroundColor: COLORS.primary,
     alignItems: "center",
     justifyContent: "center",
