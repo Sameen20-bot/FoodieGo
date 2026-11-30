@@ -5,6 +5,7 @@ import Admin from "../screens/Admin";
 import ContactUs from "../screens/ContactUs";
 import { COLORS } from "../constants/colors";
 import { Ionicons } from "@expo/vector-icons";
+import { s } from "react-native-size-matters";
 
 const Tab = createBottomTabNavigator();
 
@@ -12,11 +13,21 @@ export default function MyTabs() {
   return (
     <Tab.Navigator
       screenOptions={{
+        headerShown: false,
         tabBarActiveTintColor: COLORS.primary,
         tabBarInactiveTintColor: COLORS.textMuted,
+        tabBarShowLabel: false,
         tabBarStyle: {
-          backgroundColor: COLORS.card,
+          position: "absolute",
+          bottom: s(18),
+          height: s(70),
+          borderRadius: s(24),
+          marginHorizontal: s(16),
+          backgroundColor: COLORS.tabBar,
           borderTopColor: COLORS.border,
+          elevation: s(10),
+          borderColor: COLORS.border,
+          borderWidth: s(2)
         },
       }}
     >
