@@ -6,6 +6,7 @@ import ContactUs from "../screens/ContactUs";
 import { COLORS } from "../constants/colors";
 import { Ionicons } from "@expo/vector-icons";
 import { s } from "react-native-size-matters";
+import { StyleSheet, Text, View } from "react-native";
 
 const Tab = createBottomTabNavigator();
 
@@ -20,14 +21,25 @@ export default function MyTabs() {
         tabBarStyle: {
           position: "absolute",
           bottom: s(18),
-          height: s(70),
+          height: s(60),
           borderRadius: s(24),
-          marginHorizontal: s(16),
+          marginHorizontal: s(10),
           backgroundColor: COLORS.tabBar,
           borderTopColor: COLORS.border,
           elevation: s(10),
           borderColor: COLORS.border,
-          borderWidth: s(2)
+          borderWidth: s(2),
+          paddingTop: s(0),
+          paddingBottom: s(0),
+          paddingHorizontal: s(12),
+        },
+        tabBarIconStyle: {
+          width: "100%",
+          height: s(46),
+        },
+        tabBarItemStyle: {
+          justifyContent: "center",
+          alignItems: "center",
         },
       }}
     >
@@ -36,8 +48,19 @@ export default function MyTabs() {
         component={Menu}
         options={{
           title: "Menu",
-          tabBarIcon: ({ color, size }) => {
-            return <Ionicons name="home-outline" size={size} color={color} />;
+          tabBarIcon: ({ color, size, focused }) => {
+            return (
+              <View style={[styles.iconBox, focused && styles.activeBox]}>
+                <Ionicons
+                  name="home-outline"
+                  size={size}
+                  color={focused ? COLORS.onPrimary : color}
+                />
+                {focused && (
+                  <Text style={[focused && styles.activeText]}>Menu</Text>
+                )}
+              </View>
+            );
           },
         }}
       />
@@ -46,9 +69,18 @@ export default function MyTabs() {
         component={MyOrders}
         options={{
           title: "Orders",
-          tabBarIcon: ({ color, size }) => {
+          tabBarIcon: ({ color, size, focused }) => {
             return (
-              <Ionicons name="receipt-outline" size={size} color={color} />
+              <View style={[styles.iconBox, focused && styles.activeBox]}>
+                <Ionicons
+                  name="receipt-outline"
+                  size={size}
+                  color={focused ? COLORS.onPrimary : color}
+                />
+                {focused && (
+                  <Text style={[focused && styles.activeText]}>Orders</Text>
+                )}
+              </View>
             );
           },
         }}
@@ -58,8 +90,19 @@ export default function MyTabs() {
         component={Admin}
         options={{
           title: "Admin",
-          tabBarIcon: ({ color, size }) => {
-            return <Ionicons name="grid-outline" size={size} color={color} />;
+          tabBarIcon: ({ color, size, focused }) => {
+            return (
+              <View style={[styles.iconBox, focused && styles.activeBox]}>
+                <Ionicons
+                  name="grid-outline"
+                  size={size}
+                  color={focused ? COLORS.onPrimary : color}
+                />
+                {focused && (
+                  <Text style={[focused && styles.activeText]}>Admin</Text>
+                )}
+              </View>
+            );
           },
         }}
       />
@@ -68,9 +111,18 @@ export default function MyTabs() {
         component={ContactUs}
         options={{
           title: "Contact",
-          tabBarIcon: ({ color, size }) => {
+          tabBarIcon: ({ color, size, focused }) => {
             return (
-              <Ionicons name="chatbubble-outline" size={size} color={color} />
+              <View style={[styles.iconBox, focused && styles.activeBox]}>
+                <Ionicons
+                  name="chatbubble-outline"
+                  size={size}
+                  color={focused ? COLORS.onPrimary : color}
+                />
+                {focused && (
+                  <Text style={[focused && styles.activeText]}>Contact</Text>
+                )}
+              </View>
             );
           },
         }}
@@ -78,3 +130,25 @@ export default function MyTabs() {
     </Tab.Navigator>
   );
 }
+
+const styles = StyleSheet.create({
+  iconBox: {
+    width: s(46),
+    height: s(46),
+    borderRadius: s(16),
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  activeBox: {
+    backgroundColor: COLORS.primary,
+    flexDirection: "row",
+    gap: s(5),
+    alignItems: "center",
+    width: s(90),
+  },
+  activeText: {
+    color: COLORS.onPrimary,
+    fontSize: s(14),
+    fontWeight: "bold",
+  },
+});
