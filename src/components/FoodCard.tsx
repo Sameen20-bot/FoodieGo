@@ -4,6 +4,7 @@ import { BurgerIcon } from "../assets/Icons";
 import { s } from "react-native-size-matters";
 import { COLORS } from "../constants/colors";
 import { ReactNode } from "react";
+import { useNavigation } from "@react-navigation/native";
 
 interface FoodCardProps {
   icon: ReactNode;
@@ -21,6 +22,7 @@ const FoodCard = ({
   isPopular,
   color,
 }: FoodCardProps) => {
+  const navigation = useNavigation<any>();
   return (
     <TouchableOpacity style={styles.box}>
       {/* Inner Box */}
@@ -47,7 +49,10 @@ const FoodCard = ({
         }}
       >
         <Text style={styles.price}>{price}</Text>
-        <TouchableOpacity style={styles.addButton}>
+        <TouchableOpacity
+          style={styles.addButton}
+          onPress={() => navigation.navigate("FoodDetail")}
+        >
           <Entypo name="plus" size={20} color={COLORS.background} />
         </TouchableOpacity>
       </View>
