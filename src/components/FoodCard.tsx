@@ -11,6 +11,7 @@ interface FoodCardProps {
   subTitle: string;
   price: string;
   isPopular: boolean;
+  color: string;
 }
 const FoodCard = ({
   icon,
@@ -18,11 +19,20 @@ const FoodCard = ({
   subTitle,
   price,
   isPopular,
+  color,
 }: FoodCardProps) => {
   return (
     <TouchableOpacity style={styles.box}>
       {/* Inner Box */}
-      <View style={styles.innerBox}>{icon}</View>
+      <View style={[styles.innerBox, { backgroundColor: color }]}>
+        {/* Popular Batch */}
+        {isPopular && (
+          <View style={styles.badge}>
+            <Text style={styles.batchText}>POPULAR</Text>
+          </View>
+        )}
+        {icon}
+      </View>
       {/* Content */}
       <View style={styles.content}>
         <Text style={styles.head}>{title}</Text>
@@ -49,8 +59,7 @@ export default FoodCard;
 
 const styles = StyleSheet.create({
   box: {
-    height: s(220),
-    width: s(170),
+    flex: s(1),
     backgroundColor: COLORS.card,
     elevation: s(10),
     borderWidth: s(2),
@@ -59,7 +68,6 @@ const styles = StyleSheet.create({
     padding: s(10),
   },
   innerBox: {
-    backgroundColor: COLORS.burgerBg,
     height: s(100),
     borderRadius: s(20),
     alignItems: "center",
@@ -92,5 +100,21 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: COLORS.primary,
+  },
+  badge: {
+    backgroundColor: COLORS.primary,
+    height: s(18),
+    width: s(62),
+    borderRadius: s(10),
+    alignItems: "center",
+    justifyContent: "center",
+    position: "absolute",
+    top: s(7),
+    left: s(7),
+  },
+  batchText: {
+    color: COLORS.background,
+    fontSize: s(10),
+    fontWeight: "700",
   },
 });

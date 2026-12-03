@@ -21,6 +21,7 @@ const foodData = [
     subTitle: "Burgers",
     price: "Rs 850",
     isPopular: true,
+    color: COLORS.burgerBg,
   },
   {
     id: 2,
@@ -29,6 +30,7 @@ const foodData = [
     subTitle: "Pizza",
     price: "Rs 1,200",
     isPopular: false,
+    color: COLORS.pizzaBg,
   },
   {
     id: 3,
@@ -37,6 +39,7 @@ const foodData = [
     subTitle: "Drinks",
     price: "Rs 350",
     isPopular: false,
+    color: COLORS.drinkBg,
   },
   {
     id: 4,
@@ -45,6 +48,7 @@ const foodData = [
     subTitle: "Desserts",
     price: "Rs 280",
     isPopular: false,
+    color: COLORS.dessertBg,
   },
 ];
 
@@ -70,16 +74,24 @@ const Menu = () => {
       <FlatList
         data={foodData}
         numColumns={2}
+        columnWrapperStyle={{ gap: s(15) }}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{
+          paddingHorizontal: s(15),
+          paddingBottom: s(110),
+          gap: s(15),
+        }}
         keyExtractor={(item) => item.id.toString()}
-        renderItem={({ item }) => {
+        renderItem={({ item }) => (
           <FoodCard
             icon={item.icon}
             title={item.title}
             subTitle={item.subTitle}
             price={item.price}
             isPopular={item.isPopular}
-          />;
-        }}
+            color={item.color}
+          />
+        )}
       />
     </View>
   );
