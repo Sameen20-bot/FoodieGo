@@ -1,12 +1,7 @@
 import Svg, { Path, Ellipse, Rect, SvgProps, Circle } from "react-native-svg";
 
 export const BurgerIcon = (props: SvgProps) => (
-  <Svg
-    width={512}
-    height={512}
-    viewBox="0 0 120 120"
-    {...props}
-  >
+  <Svg width={512} height={512} viewBox="0 0 120 120" {...props}>
     <Path d="M18 58c0-26 84-26 84 0z" fill="#F2A541" />
     <Ellipse cx={44} cy={42} rx={3} ry={1.6} fill="#FFE8C2" />
     <Ellipse cx={60} cy={36} rx={3} ry={1.6} fill="#FFE8C2" />
@@ -23,14 +18,8 @@ export const BurgerIcon = (props: SvgProps) => (
   </Svg>
 );
 
-
 export const PizzaIcon = (props: SvgProps) => (
-  <Svg
-    width={512}
-    height={512}
-    viewBox="0 0 120 120"
-    {...props}
-  >
+  <Svg width={512} height={512} viewBox="0 0 120 120" {...props}>
     <Path d="M60 16L102 96Q60 110 18 96Z" fill="#F7C35F" />
     <Path d="M18 96Q60 110 102 96L97 86Q60 99 23 86Z" fill="#D98A3A" />
     <Circle cx={58} cy={50} r={7} fill="#E2483D" />
@@ -41,14 +30,8 @@ export const PizzaIcon = (props: SvgProps) => (
   </Svg>
 );
 
-
 export const DrinkIcon = (props: SvgProps) => (
-  <Svg
-    width={512}
-    height={512}
-    viewBox="0 0 120 120"
-    {...props}
-  >
+  <Svg width={512} height={512} viewBox="0 0 120 120" {...props}>
     <Path
       d="M66 30L76 8"
       stroke="#F6EFE7"
@@ -58,5 +41,26 @@ export const DrinkIcon = (props: SvgProps) => (
     <Path d="M34 38h52l-7 64a6 6 0 0 1-6 5H47a6 6 0 0 1-6-5z" fill="#FF7A1A" />
     <Rect x={30} y={30} width={60} height={10} rx={5} fill="#F6EFE7" />
     <Path d="M39 62h42" stroke="#FFB57A" strokeWidth={4} />
+  </Svg>
+);
+
+export const DonutIcon = (props: SvgProps) => (
+  <Svg width={512} height={512} viewBox="0 0 120 120" {...props}>
+    <Path
+      fillRule="evenodd"
+      fill="#E8963A"
+      d="M20 62a40 40 0 1 0 80 0a40 40 0 1 0-80 0zM48 62a12 12 0 1 0 24 0a12 12 0 1 0-24 0z"
+    />
+    <Path
+      fillRule="evenodd"
+      fill="#F27CB0"
+      d="M25 60a35 35 0 1 0 70 0a35 35 0 1 0-70 0zM48 62a12 12 0 1 0 24 0a12 12 0 1 0-24 0z"
+    />
+    <Path
+      d="M42 40l5 2M74 38l3 4M82 60l5-1M40 72l4 3M70 82l4-2M50 86l-2 3"
+      stroke="#FFE8C2"
+      strokeWidth={3}
+      strokeLinecap="round"
+    />
   </Svg>
 );
