@@ -2,10 +2,16 @@ import { StyleSheet, TouchableOpacity } from "react-native";
 import Entypo from "@expo/vector-icons/Entypo";
 import { COLORS } from "../constants/colors";
 import { s } from "react-native-size-matters";
+import { useNavigation } from "@react-navigation/native";
 
 const BackButton = () => {
+  const navigation = useNavigation();
+
   return (
-    <TouchableOpacity style={styles.backBtn}>
+    <TouchableOpacity
+      style={styles.backBtn}
+      onPress={() => navigation.navigate("MainTabs")}
+    >
       <Entypo name="chevron-left" size={24} color={COLORS.text} />
     </TouchableOpacity>
   );

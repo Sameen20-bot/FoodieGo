@@ -7,6 +7,7 @@ import { ReactNode } from "react";
 import { useNavigation } from "@react-navigation/native";
 
 interface FoodCardProps {
+  food?: any;
   icon: ReactNode;
   title: string;
   subTitle: string;
@@ -15,6 +16,7 @@ interface FoodCardProps {
   color: string;
 }
 const FoodCard = ({
+  food,
   icon,
   title,
   subTitle,
@@ -24,7 +26,10 @@ const FoodCard = ({
 }: FoodCardProps) => {
   const navigation = useNavigation<any>();
   return (
-    <TouchableOpacity style={styles.box}>
+    <TouchableOpacity
+      style={styles.box}
+      onPress={() => navigation.navigate("FoodDetail", { food })}
+    >
       {/* Inner Box */}
       <View style={[styles.innerBox, { backgroundColor: color }]}>
         {/* Popular Batch */}
@@ -51,7 +56,7 @@ const FoodCard = ({
         <Text style={styles.price}>{price}</Text>
         <TouchableOpacity
           style={styles.addButton}
-          onPress={() => navigation.navigate("FoodDetail")}
+          onPress={() => navigation.navigate("FoodDetail", { food })}
         >
           <Entypo name="plus" size={20} color={COLORS.background} />
         </TouchableOpacity>

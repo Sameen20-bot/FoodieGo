@@ -19,36 +19,56 @@ const foodData = [
     icon: <BurgerIcon height={s(90)} width={s(90)} />,
     title: "Smash Double",
     subTitle: "Burgers",
+    para: "Two smashed beef patties, melted cheddar, crisp lettuce and house sauce in a toasted brioche bun.",
     price: "Rs 850",
     isPopular: true,
     color: COLORS.burgerBg,
+    circleColor: "rgba(255,122,26,0.18)",
+    circleBorder: "rgba(255,122,26,0.35)",
+    icon1: <BurgerIcon height={s(150)} width={s(150)} />,
+    price1: 850,
   },
   {
     id: 2,
     icon: <PizzaIcon height={s(90)} width={s(90)} />,
     title: "Pepperoni Slice",
     subTitle: "Pizza",
+    para: "A big, thin-crust slice loaded with spicy pepperoni, stretchy mozzarella and our slow-cooked tomato sauce.",
     price: "Rs 1,200",
     isPopular: false,
     color: COLORS.pizzaBg,
+    circleColor: "rgba(226,72,61,0.16)",
+    circleBorder: "rgba(226,72,61,0.35)",
+    icon1: <PizzaIcon height={s(150)} width={s(150)} />,
+    price1: 1200,
   },
   {
     id: 3,
     icon: <DrinkIcon height={s(90)} width={s(90)} />,
     title: "Mango Cooler",
     subTitle: "Drinks",
+    para: "Fresh mango blended with ice, a squeeze of lime and a hint of mint. Sweet, chilled and perfect for summer.",
     price: "Rs 350",
     isPopular: false,
     color: COLORS.drinkBg,
+    circleColor: "rgba(127,232,184,0.10)",
+    circleBorder: "rgba(127,232,184,0.28)",
+    icon1: <DrinkIcon height={s(150)} width={s(150)} />,
+    price1: 350,
   },
   {
     id: 4,
     icon: <DonutIcon height={s(90)} width={s(90)} />,
     title: "Berry Donut",
     subTitle: "Desserts",
+    para: "A soft, fluffy donut dipped in pink berry glaze and topped with colourful sprinkles.",
     price: "Rs 280",
     isPopular: false,
     color: COLORS.dessertBg,
+    circleColor: "rgba(242,124,176,0.14)",
+    circleBorder: "rgba(242,124,176,0.32)",
+    icon1: <DonutIcon height={s(150)} width={s(150)} />,
+    price1: 280,
   },
 ];
 
@@ -84,6 +104,7 @@ const Menu = () => {
         keyExtractor={(item) => item.id.toString()}
         renderItem={({ item }) => (
           <FoodCard
+            food={item}
             icon={item.icon}
             title={item.title}
             subTitle={item.subTitle}
