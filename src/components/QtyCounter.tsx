@@ -1,10 +1,15 @@
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
-import React from "react";
 import { Entypo } from "@expo/vector-icons";
 import { COLORS } from "../constants/colors";
 import { s } from "react-native-size-matters";
 
-const QtyCounter = () => {
+interface QtyCounterProps {
+  qty: number;
+  onPlus: () => void;
+  onMinus: () => void;
+}
+
+const QtyCounter = ({ qty, onPlus, onMinus }: QtyCounterProps) => {
   return (
     <View style={styles.container}>
       {/* Quantity Text */}
@@ -14,11 +19,11 @@ const QtyCounter = () => {
       </View>
       {/* Counter Handler */}
       <View style={styles.counterContainer}>
-        <TouchableOpacity style={styles.minButton}>
+        <TouchableOpacity style={styles.minButton} onPress={onMinus}>
           <Entypo name="minus" size={20} color={COLORS.text} />
         </TouchableOpacity>
-        <Text style={styles.qtyText}>1</Text>
-        <TouchableOpacity style={styles.addButton}>
+        <Text style={styles.qtyText}>{qty}</Text>
+        <TouchableOpacity style={styles.addButton} onPress={onPlus}>
           <Entypo name="plus" size={20} color={COLORS.background} />
         </TouchableOpacity>
       </View>

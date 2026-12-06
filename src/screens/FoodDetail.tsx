@@ -5,7 +5,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import React, { ReactNode } from "react";
+import React, { ReactNode, useState } from "react";
 import { s } from "react-native-size-matters";
 import { BurgerIcon } from "../assets/Icons";
 import { COLORS } from "../constants/colors";
@@ -18,6 +18,11 @@ import { useRoute } from "@react-navigation/native";
 const FoodDetail = () => {
   const route = useRoute<any>();
   const { food } = route.params;
+
+  // Food quantity setter and total default
+  const [qty, setQty] = useState(1);
+  const total = qty * food.price1;
+
   return (
     <View style={styles.container}>
       {/* Header */}
@@ -54,7 +59,7 @@ const FoodDetail = () => {
               </View>
             )}
             <View style={styles.badge1}>
-              <Text style={styles.batchText1}>{food.title}</Text>
+              <Text style={styles.batchText1}>{food.subTitle}</Text>
             </View>
           </View>
           {/* Content of Food */}
@@ -71,7 +76,11 @@ const FoodDetail = () => {
             {/* Food Content */}
             <Text style={styles.paraText}>{food.para}</Text>
             {/* Quantity Counter */}
-            <QtyCounter />
+            <QtyCounter
+              qty={qty}
+              onPlus={() => setQty(qty + 1)}
+              onMinus={() => setQty(qty > 1 ? qty - 1 : 1)}
+            />
           </View>
         </ScrollView>
         {/* Total and order Button */}
@@ -84,7 +93,7 @@ const FoodDetail = () => {
         >
           <View>
             <Text style={styles.head}>Total</Text>
-            <Text style={styles.subhead}>Rs {food.price1}</Text>
+            <Text style={styles.subhead}>Rs {total}</Text>
           </View>
           <TouchableOpacity style={styles.orderBtn}>
             <Text
