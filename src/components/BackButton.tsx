@@ -4,14 +4,14 @@ import { COLORS } from "../constants/colors";
 import { s } from "react-native-size-matters";
 import { useNavigation } from "@react-navigation/native";
 
-const BackButton = () => {
-  const navigation = useNavigation();
+interface BackButtonProps {
+  btn: any;
+}
+
+const BackButton = ({ btn }: BackButtonProps) => {
 
   return (
-    <TouchableOpacity
-      style={styles.backBtn}
-      onPress={() => navigation.navigate("MainTabs")}
-    >
+    <TouchableOpacity style={styles.backBtn} onPress={btn}>
       <Entypo name="chevron-left" size={24} color={COLORS.text} />
     </TouchableOpacity>
   );

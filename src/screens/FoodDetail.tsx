@@ -5,15 +5,14 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import React, { ReactNode, useState } from "react";
+import { useState } from "react";
 import { s } from "react-native-size-matters";
-import { BurgerIcon } from "../assets/Icons";
 import { COLORS } from "../constants/colors";
 import BackButton from "../components/BackButton";
 import FavouriteButton from "../components/FavouriteButton";
 import QtyCounter from "../components/QtyCounter";
 import Feather from "@expo/vector-icons/Feather";
-import { useRoute } from "@react-navigation/native";
+import { useNavigation, useRoute } from "@react-navigation/native";
 
 const FoodDetail = () => {
   const route = useRoute<any>();
@@ -22,12 +21,13 @@ const FoodDetail = () => {
   // Food quantity setter and total default
   const [qty, setQty] = useState(1);
   const total = qty * food.price1;
+  const navigation = useNavigation();
 
   return (
     <View style={styles.container}>
       {/* Header */}
       <View style={[styles.header, { backgroundColor: food.color }]}>
-        <BackButton />
+        <BackButton btn={() => navigation.navigate("MainTabs")} />
         <FavouriteButton />
       </View>
       {/* Food Picture */}
@@ -95,7 +95,10 @@ const FoodDetail = () => {
             <Text style={styles.head}>Total</Text>
             <Text style={styles.subhead}>Rs {total}</Text>
           </View>
-          <TouchableOpacity style={styles.orderBtn}>
+          <TouchableOpacity
+            style={styles.orderBtn}
+            onPress={() => navigation.navigate("Payment")}
+          >
             <Text
               style={{
                 fontWeight: "bold",
