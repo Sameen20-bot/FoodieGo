@@ -17,6 +17,11 @@ const PaymentCard = ({ icon, type, onActive, isActive }: PaymentCardProps) => {
         onPress={onActive}
         style={[styles.paymentBtn, isActive && styles.active]}
       >
+        {isActive && (
+          <View style={styles.checkMark}>
+            <Ionicons name="checkmark" size={s(16)} color={COLORS.background} />
+          </View>
+        )}
         <Ionicons name={icon} size={s(22)} color={COLORS.textSoft} />
       </TouchableOpacity>
       <Text style={styles.paymentText}>{type}</Text>
@@ -30,6 +35,7 @@ const styles = StyleSheet.create({
   btn: {
     alignItems: "center",
     width: s(70),
+    paddingTop: s(5)
   },
   paymentBtn: {
     backgroundColor: COLORS.card,
@@ -50,5 +56,18 @@ const styles = StyleSheet.create({
   active: {
     borderColor: COLORS.primary,
     borderWidth: s(2),
+  },
+  checkMark: {
+    backgroundColor: COLORS.primary,
+    height: s(25),
+    width: s(25),
+    borderRadius: s(15),
+    alignItems: "center",
+    justifyContent: "center",
+    borderColor: COLORS.border,
+    borderWidth: s(2),
+    position: "absolute",
+    top: s(-7),
+    right: s(-7),
   },
 });
