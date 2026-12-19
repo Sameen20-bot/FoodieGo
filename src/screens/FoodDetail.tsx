@@ -21,7 +21,7 @@ const FoodDetail = () => {
   // Food quantity setter and total default
   const [qty, setQty] = useState(1);
   const total = qty * food.price1;
-  const navigation = useNavigation();
+  const navigation = useNavigation<any>();
 
   return (
     <View style={styles.container}>
@@ -97,7 +97,11 @@ const FoodDetail = () => {
           </View>
           <TouchableOpacity
             style={styles.orderBtn}
-            onPress={() => navigation.navigate("Payment")}
+            onPress={() =>
+              navigation.navigate("Payment", {
+                food, qty
+              })
+            }
           >
             <Text
               style={{

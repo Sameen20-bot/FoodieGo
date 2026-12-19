@@ -27,6 +27,7 @@ const foodData = [
     circleBorder: "rgba(255,122,26,0.35)",
     icon1: <BurgerIcon height={s(150)} width={s(150)} />,
     price1: 850,
+    sIcon: <BurgerIcon height={s(40)} width={s(40)} />,
   },
   {
     id: 2,
@@ -41,6 +42,7 @@ const foodData = [
     circleBorder: "rgba(226,72,61,0.35)",
     icon1: <PizzaIcon height={s(150)} width={s(150)} />,
     price1: 1200,
+    sIcon: <PizzaIcon height={s(40)} width={s(40)} />,
   },
   {
     id: 3,
@@ -55,6 +57,7 @@ const foodData = [
     circleBorder: "rgba(127,232,184,0.28)",
     icon1: <DrinkIcon height={s(150)} width={s(150)} />,
     price1: 350,
+    sIcon: <DrinkIcon height={s(40)} width={s(40)} />,
   },
   {
     id: 4,
@@ -69,6 +72,7 @@ const foodData = [
     circleBorder: "rgba(242,124,176,0.32)",
     icon1: <DonutIcon height={s(150)} width={s(150)} />,
     price1: 280,
+    sIcon: <DonutIcon height={s(40)} width={s(40)} />,
   },
 ];
 

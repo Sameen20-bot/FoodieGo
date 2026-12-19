@@ -8,7 +8,7 @@ import {
   View,
 } from "react-native";
 import BackButton from "../components/BackButton";
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation, useRoute } from "@react-navigation/native";
 import { COLORS } from "../constants/colors";
 import { s } from "react-native-size-matters";
 import { BurgerIcon } from "../assets/Icons";
@@ -16,9 +16,19 @@ import PaymentCard from "../components/PaymentCard";
 import { useState } from "react";
 
 const Payment = () => {
-  const navigation = useNavigation();
+  const navigation = useNavigation<any>();
+
+  const route = useRoute<any>();
+
+  const { food, qty } = route.params;
 
   const [selected, setSelected] = useState("Cash");
+
+  const delivery = 150;
+
+  const subtotal = qty * food.price1;
+
+  const total = subtotal + delivery;
 
   const paymentData = [
     {
@@ -58,29 +68,33 @@ const Payment = () => {
         <View style={styles.orderBox}>
           {/* row one */}
           <View style={styles.rowOne}>
-            <View style={styles.square}>
-              <BurgerIcon height={s(40)} width={s(40)} />
+            <View
+              style={[styles.square, { backgroundColor: food.circleColor }]}
+            >
+              {food.sIcon}
             </View>
             <View style={styles.content}>
-              <Text style={styles.title}>Smash Double Burger</Text>
-              <Text style={styles.subtitle}>Qty 2 . Rs 850 each</Text>
+              <Text style={styles.title}>{food.title}</Text>
+              <Text style={styles.subtitle}>
+                Qty {qty} . {food.price} each
+              </Text>
             </View>
-            <Text style={styles.priceTotal}>Rs 1,700</Text>
+            <Text style={styles.priceTotal}>Rs {total}</Text>
           </View>
           {/* row two */}
           <View style={styles.row}>
             <Text style={styles.subtitle}>Subtotal</Text>
-            <Text style={styles.subtotal}>Rs 1,700</Text>
+            <Text style={styles.subtotal}>Rs {subtotal}</Text>
           </View>
           {/* row three */}
           <View style={styles.row}>
             <Text style={styles.subtitle}>Delivery</Text>
-            <Text style={styles.subtotal}>Rs 150</Text>
+            <Text style={styles.subtotal}>Rs {delivery}</Text>
           </View>
           {/* row four */}
           <View style={styles.row}>
             <Text style={styles.subtotal}>Total</Text>
-            <Text style={styles.totalPrice}>Rs 1,850</Text>
+            <Text style={styles.totalPrice}>Rs {total}</Text>
           </View>
         </View>
         {/* Payment Methods  */}
@@ -134,11 +148,11 @@ const Payment = () => {
               color: COLORS.background,
             }}
           >
-            Confirm Order . Rs 1,850
+            Confirm Order . Rs {total}
           </Text>
         </TouchableOpacity>
         {/* Paying Method Text */}
-        <Text style={styles.payMethodText}>Paying with Cash</Text>
+        <Text style={styles.payMethodText}>Paying with {selected}</Text>
       </View>
     </View>
   );
@@ -174,7 +188,6 @@ const styles = StyleSheet.create({
     borderWidth: s(1),
   },
   square: {
-    backgroundColor: "rgba(255,122,26,0.18)",
     height: s(50),
     width: s(50),
     borderRadius: s(20),
@@ -185,6 +198,7 @@ const styles = StyleSheet.create({
   rowOne: {
     flexDirection: "row",
     alignItems: "center",
+    justifyContent: "space-between",
     borderBottomColor: COLORS.borderLight,
     borderBottomWidth: s(1),
     paddingBottom: s(15),
